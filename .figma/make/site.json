@@ -1,0 +1,10 @@
+{
+  "description": "Enables users to quickly read and comprehend text content, enhancing understanding and accessibility for diverse audiences.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
