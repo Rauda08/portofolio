@@ -1,0 +1,6 @@
+﻿Tool icon sources
+
+- Figma, React, Vite, Laravel, PHP, MySQL, HTML5, CSS3, Git, GitHub and Google: Devicon, https://github.com/devicons/devicon (MIT). Logos remain trademarks of their respective owners.
+- Microsoft Excel, Word and PowerPoint document icons: Microsoft Office Fabric CDN, res.cdn.office.net.
+- Google Workspace is represented by the Google brand mark.
+- Icons are stored locally; no runtime CDN requests are required.

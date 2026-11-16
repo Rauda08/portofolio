@@ -1,0 +1,40 @@
+/* Preserve the desktop visual language while allowing content to reflow. */
+@media (max-width: 700px) {
+  .container { width: calc(100% - 40px); }
+  .section-heading > p { max-width: 100%; }
+  .section-heading h2 { font-size: clamp(30px, 8vw, 40px); }
+  .mobile-nav { max-height: calc(100svh - 74px); overflow-y: auto; }
+  .mobile-nav a { min-height: 44px; display: flex; align-items: center; }
+  .hero--cutout .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero--cutout .actions .button { padding: 14px 12px; gap: 8px; font-size: 11px; }
+  .hero--cutout .hero-disciplines { display: flex; flex-wrap: wrap; line-height: 1.8; }
+  .hero--cutout .cutout-mini--design { display: block; }
+  .skills-count { display: inline; }
+  .skills-section .tools-grid { gap: 14px 12px; }
+  .skills-section .tools-grid > li:has(.tool-card[aria-pressed=true]) {
+    transform: translateY(-9px) scale(1.09);
+  }
+  .organization-editorial .organization-frame { width: 100%; min-width: 0; }
+  .organization-frame__label { flex-wrap: wrap; gap: 4px 12px; line-height: 1.7; }
+  .organization-editorial .carousel-controls { align-items: center; flex-wrap: wrap; gap: 12px; }
+  .organization-editorial .carousel-controls > p { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
+  .organization-editorial .carousel-controls > div { flex-shrink: 0; margin-left: auto; }
+  .organization-editorial .organization-thumbnails { max-width: 100%; overscroll-behavior-x: contain; }
+  .carousel-controls .icon-button { min-width: 44px; min-height: 44px; }
+  .polaroid-portraits { width: 100%; }
+  .gallery-filters { flex-wrap: wrap; }
+  .gallery-filters button { min-height: 44px; }
+  .cert-card { min-width: 0; }
+  .cert-card > * { min-width: 0; overflow-wrap: anywhere; }
+  .footer-inner p:nth-of-type(2) { display: block; }
+}
+
+@media (max-width: 380px) {
+  .hero--cutout .cutout-composition { height: 540px; }
+  .hero--cutout .cutout-mini--design { top: 240px; right: 0; width: 116px; padding: 10px; }
+  .hero--cutout .cutout-mini--design p { font-size: 10px; }
+  .hero--cutout .cutout-mini--design > span { font-size: 8px; }
+  .hero--cutout .cutout-statement { width: 85%; bottom: 0; }
+  .skills-block-heading .skills-count { width: 100%; margin-left: 0; }
+  .cert-card { grid-template-columns: 80px minmax(0, 1fr); gap: 14px; padding: 14px; }
+}

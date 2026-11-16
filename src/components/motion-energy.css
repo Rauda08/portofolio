@@ -1,0 +1,36 @@
+﻿/* More expressive motion, with no scroll interception or layout animation. */
+.hero-marquee{position:relative;overflow:hidden;border-block:1px solid var(--line);background:var(--surface);margin-top:15px;padding-block:18px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.hero-marquee__track{display:flex;width:max-content;transform:translateX(0)}
+.hero-marquee__group{display:flex;flex-shrink:0;align-items:center}
+.hero-marquee__group>span{display:flex;align-items:center;gap:42px;padding-right:42px;font-family:'Space Grotesk',sans-serif;font-size:clamp(14px,1.8vw,22px);font-weight:500;letter-spacing:.06em;color:var(--accent);white-space:nowrap}
+.hero-marquee__group i{font-style:normal;color:var(--dusty);font-size:22px}
+@media(prefers-reduced-motion:no-preference){
+.hero-marquee__track{animation:editorial-marquee 30s linear infinite;animation-play-state:paused}.hero.motion-on-screen .hero-marquee__track{animation-play-state:running}.hero-marquee:hover .hero-marquee__track{animation-play-state:paused}
+.cutout-orbit--outer:after{content:'';position:absolute;inset:-1px;border-radius:50%;border:2px solid transparent;border-top-color:var(--dusty);border-left-color:color-mix(in srgb,var(--dusty) 15%,transparent);animation:orbit-trace 14s linear infinite;animation-play-state:paused}.hero.motion-on-screen .cutout-orbit--outer:after{animation-play-state:running}
+.cutout-orbit-point{animation:orbit-breath 3.5s ease-in-out infinite;animation-play-state:paused}.hero.motion-on-screen .cutout-orbit-point{animation-play-state:running}
+.hero--cutout .cutout-backdrop{animation:blush-drift 14s ease-in-out infinite;animation-play-state:paused}.hero--cutout.motion-on-screen .cutout-backdrop{animation-play-state:running}
+.cutout-statement{transition:transform .4s,box-shadow .4s}.cutout-statement:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 22px 45px #713d503d}
+.hero h1 .name-dot{display:inline-block;animation:name-dot-arrive .9s 1.1s both}
+.skills-section .tool-logo{animation:tool-hover-drift 6s ease-in-out infinite;animation-play-state:paused}.skills-section.motion-on-screen .tool-logo{animation-play-state:running}.tools-grid>li:nth-child(3n+1) .tool-logo{animation-delay:-2s}.tools-grid>li:nth-child(3n+2) .tool-logo{animation-delay:-4s}.tools-grid>li:hover .tool-logo{animation-play-state:paused}
+.tools-grid>li{position:relative;overflow:hidden}.tools-grid>li:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff33 50%,transparent 65%);translate:-150% 0;pointer-events:none;transition:translate .8s}.tools-grid>li:hover:after{translate:150% 0}
+.section-heading h2{position:relative;padding-bottom:9px}.section-heading h2:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:65px;background:var(--dusty);transform:scaleX(0);transform-origin:left;transition:transform 1s .15s}.section-heading.motion-seen h2:after,.motion-on-screen .section-heading:not(.motion-reveal) h2:after{transform:scaleX(1)}
+.project-title .project-number{transition:transform .6s,color .4s}.project-showcase:hover .project-number{transform:translateY(-4px) rotate(-5deg);color:var(--accent)}
+.gallery-item:hover .gallery-image img{transform:scale(1.07) rotate(.7deg)}
+.organization-thumbnails button[aria-current=true]{animation:active-photo-ring 3s ease-in-out infinite}.organization-section:not(.motion-on-screen) .organization-thumbnails button{animation-play-state:paused}
+.organization-editorial .organization-frame:hover{transform:translateY(-5px) rotate(.4deg)!important}
+.button,.closing-button{position:relative;overflow:hidden}.button>span,.closing-button svg{transition:transform .35s}.button:hover>span{transform:translate(3px,-3px)}.closing-button:hover svg{transform:translateY(-3px) rotate(-8deg)}
+@supports(animation-timeline:view()){
+.project-preview{animation:project-depth linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+@keyframes project-depth{from{opacity:.55;transform:perspective(1000px) rotateX(5deg) translateY(24px)}to{opacity:1;transform:perspective(1000px) rotateX(0) translateY(0)}}
+}
+@keyframes editorial-marquee{to{transform:translateX(-50%)}}
+@keyframes orbit-trace{to{transform:rotate(360deg)}}
+@keyframes orbit-breath{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.3);opacity:1}}
+@keyframes blush-drift{0%,100%{transform:rotate(-9deg) scale(1)}50%{transform:rotate(-4deg) scale(1.035)}}
+@keyframes name-dot-arrive{from{opacity:0;transform:translateY(-15px) scale(.5)}to{opacity:1;transform:none}}
+@keyframes tool-hover-drift{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -5px;rotate:2deg}}
+@keyframes active-photo-ring{0%,100%{box-shadow:0 0 0 1px var(--dusty)}50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--dusty) 35%,transparent)}}
+}
+@media(max-width:700px){.hero-marquee{padding-block:14px}.hero-marquee__group>span{gap:24px;padding-right:24px;font-size:12px}.hero-marquee__group i{font-size:16px}}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){.skills-section .tool-logo{animation:none}.project-preview{animation:none}.hero-marquee__track{animation-duration:38s}}
+@media(prefers-reduced-motion:reduce){.hero-marquee__track{animation:none}.hero-marquee{mask-image:none}.hero-marquee__group{flex-wrap:wrap;justify-content:center;gap:12px}.hero-marquee__track{width:100%;display:block}.hero-marquee__group>span{font-size:11px;gap:12px;padding:0}.hero-marquee__group:nth-child(2){display:none}}

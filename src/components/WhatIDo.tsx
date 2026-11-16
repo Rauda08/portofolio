@@ -1,61 +1,47 @@
-import { useScrollReveal } from '../hooks/useScrollReveal'
-
+﻿import { useState } from 'react'
+import SectionHeading from './SectionHeading'
+import SystemAnalysisWorkflow from './SystemAnalysisWorkflow'
+const expertise=[{name:'System Analysis',intro:'Making complexity understandable.',description:'Translate business processes into clear requirements and structured system documentation.',skills:['Business Process Analysis','SDLC','BRD','UML','Flowchart','ERD','SRS'],steps:['Business needs','Requirements','System blueprint']},{name:'UI/UX Design',intro:'A clear path for every user.',description:'Connect user needs with thoughtful flows, responsive interfaces, and interactive prototypes.',skills:['Figma','Wireframing','Prototyping','User Flows','Responsive Design'],steps:['User flows','Wireframes','Prototype']},{name:'Full-Stack Development',intro:'From a blueprint to a working product.',description:'Build connected interfaces, application logic, and databases for practical web applications.',skills:['React','Vite','Laravel','PHP','MySQL','REST API Integration'],steps:['React interface','Laravel API','MySQL database']}]
 export default function WhatIDo() {
-  const headerRef = useScrollReveal()
-  const bodyRef = useScrollReveal()
-  const block1 = useScrollReveal()
-  const block2 = useScrollReveal()
-  const quoteRef = useScrollReveal()
-
+  const [active, setActive] = useState<number | null>(0)
   return (
-    <section className="py-16 lg:py-24 bg-panel dark:bg-dark-card border-t border-edge dark:border-dark-edge">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="grid lg:grid-cols-[1fr_1.5fr] gap-16 lg:gap-24 items-start">
-
-          {/* Left: label + heading */}
-          <div ref={headerRef} className="reveal">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-blush font-medium" style={{ letterSpacing: '0.18em' }}>
-                Capabilities
-              </span>
-              <span className="w-12 h-px bg-blush/40" />
+    <section id="skills" className="section expertise-section">
+      <div className="container">
+        <SectionHeading number="02" label="Core expertise" title="Three disciplines. One connected process.">
+          From defining the right problem to building a solution that works.
+        </SectionHeading>
+        <div className="expertise-options expertise-accordion" aria-label="Expertise areas">
+          {expertise.map((item, index) => (
+            <div key={item.name}>
+              <button
+                id={`expertise-trigger-${index}`}
+                aria-expanded={active === index}
+                aria-controls={`expertise-detail-${index}`}
+                onClick={() => setActive(active === index ? null : index)}
+              >
+                <span className="mono">0{index + 1}</span>
+                <span>{item.name}</span>
+                <span aria-hidden="true">{active === index ? "?" : "+"}</span>
+              </button>
+              {active === index && (
+                <div className="expertise-detail" id={`expertise-detail-${index}`} role="region" aria-labelledby={`expertise-trigger-${index}`}>
+                  <p className="eyebrow">{item.name}</p>
+                  <h3>{item.intro}</h3>
+                  <p>{item.description}</p>
+                  {index === 0 ? <SystemAnalysisWorkflow /> : <div className="process-diagram" aria-label={`${item.name} process`}>
+                    {item.steps.map((step, stepIndex) => (
+                      <div key={step}>
+                        <span className="mono">0{stepIndex + 1}</span>
+                        <span>{step}</span>
+                        {stepIndex < 2 && <span aria-hidden="true">?</span>}
+                      </div>
+                    ))}
+                  </div>}
+                  <div className="tags">{item.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
+                </div>
+              )}
             </div>
-            <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.1] text-charcoal dark:text-[#F5F0EB]">
-              What I do
-            </h2>
-          </div>
-
-          {/* Right: narrative */}
-          <div ref={bodyRef} className="reveal reveal-delay-2 lg:pt-2">
-            <p className="text-lg text-charcoal/70 dark:text-[#F5F0EB]/65 leading-[1.85] mb-12">
-              I turn ideas into working digital products — not just designing how something looks, but making sure it actually works.
-            </p>
-
-            <div className="space-y-10">
-              <div ref={block1} className="reveal-left">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-blush mb-3" style={{ letterSpacing: '0.18em' }}>
-                  Research &amp; Design
-                </p>
-                <p className="text-base text-charcoal/60 dark:text-[#F5F0EB]/55 leading-[1.8]">
-                  I start by understanding the user&apos;s problem — mapping user flows, sketching wireframes, and refining them into polished interfaces in Figma.
-                </p>
-              </div>
-
-              <div ref={block2} className="reveal-left reveal-delay-2">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-blush mb-3" style={{ letterSpacing: '0.18em' }}>
-                  Build &amp; Ship
-                </p>
-                <p className="text-base text-charcoal/60 dark:text-[#F5F0EB]/55 leading-[1.8]">
-                  Then I bring the design to life myself — writing the front-end, building the back-end logic, structuring the database, and deploying it so real users can actually use it.
-                </p>
-              </div>
-
-              <p ref={quoteRef} className="reveal reveal-delay-4 text-base text-charcoal/50 dark:text-[#F5F0EB]/40 leading-[1.8] italic border-l-2 border-blush/30 pl-5">
-                I like owning the whole process. It means fewer handoffs, faster iteration, and a final product that stays true to the original idea.
-              </p>
-            </div>
-          </div>
-
+          ))}
         </div>
       </div>
     </section>
