@@ -1,5 +1,4 @@
 ﻿import { useState } from "react"
-import SectionHeading from "./SectionHeading"
 import Carousel from "./Carousel"
 import Lightbox from "./Lightbox"
 import Modal from "./Modal"
@@ -32,8 +31,12 @@ function ProjectShowcase({ project }: { project: Project }) {
           />
         </div>
         <div className="project-description">
-          <p>{project.description}</p>
-          <p className="project-role">{project.role}</p>
+          {project.description && (
+            <>
+              <p>{project.description}</p>
+              <p className="project-role">{project.role}</p>
+            </>
+          )}
           <div className="tags">
             {project.tech.map((tech) => (
               <span key={tech}>{tech}</span>
@@ -113,13 +116,9 @@ export default function Projects() {
   return (
     <section id="projects" className="section">
       <div className="container">
-        <SectionHeading
-          number="04"
-          label="Selected work"
-          title="From requirements to reality."
-        >
-          A closer look at the systems and interfaces I’ve designed and built.
-        </SectionHeading>
+        <h2 className="eyebrow">
+          <span className="section-number">04 /</span>Selected work
+        </h2>
         {projects.map((project) => (
           <ProjectShowcase key={project.id} project={project} />
         ))}

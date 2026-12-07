@@ -14,7 +14,7 @@ export interface Project {
   id: string
   title: string
   category: string
-  description: string
+  description?: string
   role: string
   tech: string[]
   features: string[]
@@ -28,8 +28,6 @@ export const projects: Project[] = [
     liveUrl: "https://e-poinsmandakuras.com/",
     title: "E-Poin SMANDA Kuras",
     category: "SCHOOL MANAGEMENT / FULL-STACK",
-    description:
-      "A connected workspace for student point management, from recording violations to preparing monthly reports.",
     role: "System Analysis · UI/UX · Full-Stack Development",
     tech: ["React", "Vite", "Laravel", "PHP", "MySQL"],
     features: [
@@ -61,8 +59,6 @@ export const projects: Project[] = [
     liveUrl: "https://perpusbernasbetuah.com/",
     title: "SMAN Bernas Binsus Library System",
     category: "LIBRARY SYSTEM / FULL-STACK",
-    description:
-      "A digital library workflow connecting book discovery, borrowing, visit records, and reporting.",
     role: "System Analysis · UI/UX · Full-Stack Development",
     tech: ["Laravel", "PHP", "MySQL"],
     features: [

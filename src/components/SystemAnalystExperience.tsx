@@ -95,7 +95,7 @@ export default function SystemAnalystExperience({
             <DetailIcon type="calendar" />
             {entry.dates}
           </p>
-          <p className="analyst-overview">{entry.overview}</p>
+          {entry.overview && <p className="analyst-overview">{entry.overview}</p>}
           <div className="analyst-skills">
             <span>Business Analysis</span>
             <span>Requirement Documentation</span>
@@ -109,7 +109,7 @@ export default function SystemAnalystExperience({
           </button>
         </div>
       </div>
-      <InternshipProjects />
+      <InternshipProjects contributions={entry.responsibilities} />
       {image !== null && (
         <Lightbox
           items={internshipPhotos}

@@ -1,4 +1,5 @@
 ﻿import type { Slide } from "../components/Carousel"
+
 export const internshipPhotos: Slide[] = [
   {
     src: "/images/gallery/internship/fotobareng.jpeg",
@@ -6,9 +7,9 @@ export const internshipPhotos: Slide[] = [
     caption: "Internship birthday moments",
   },
   {
-    src: "/images/gallery/internship/fotobareng1.jpeg",
-    alt: "Dokumentasi foto bersama selama internship Raudatul Jannah",
-    caption: "Internship three moments",
+    src: "/images/gallery/internship/fotobareng1.jpeg?v=jababeka",
+    alt: "Foto bersama rekan magang di depan spanduk Welcome to Jababeka Family",
+    caption: "Together at Jababeka",
   },
   {
     src: "/images/gallery/internship/fotobareng3.jpeg",

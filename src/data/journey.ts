@@ -3,7 +3,7 @@
   role: string
   company: string
   dates: string
-  overview: string
+  overview?: string
   responsibilities: string[]
   tools: string[]
 }
@@ -13,13 +13,15 @@ export const journey: JourneyEntry[] = [
     role: "System Analyst Intern",
     company: "PT Grahabuana Cikarang (Jababeka Group)",
     dates: "September 2026 — Present",
-    overview:
-      "Translating business needs into structured requirements and development-ready tasks.",
     responsibilities: [
-      "Analyze business processes and identify functional requirements.",
-      "Prepare Business Requirement Documents and document As-is and To-be processes.",
-      "Create flowcharts, use case diagrams, and UI/UX mockups in Figma.",
-      "Translate business requirements into development tasks.",
+      "Requirement Gathering & Stakeholder Assessment",
+      "Business Process & System Analysis",
+      "BRD Documentation",
+      "Functional Requirements & Business Rules",
+      "Flowchart & Use Case Modeling",
+      "UI Mockup & Interactive Prototyping",
+      "User Acceptance Testing (UAT)",
+      "Requirement Validation & Design Refinement",
     ],
     tools: [
       "Business Process Analysis",

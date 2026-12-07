@@ -6,7 +6,7 @@ import {
   type InternshipProject,
 } from "../data/internshipProjects"
 
-export default function InternshipProjects() {
+export default function InternshipProjects({ contributions }: { contributions: string[] }) {
   const [selected, setSelected] = useState<InternshipProject | null>(null)
   const [imageIndex, setImageIndex] = useState<number | null>(null)
   const slides = internshipProjects.map((project) => ({
@@ -18,9 +18,8 @@ export default function InternshipProjects() {
     <div className="internship-projects">
       <div className="internship-projects-heading">
         <p className="eyebrow">SYSTEM ANALYSIS PROJECTS</p>
-        <h4>From Business Needs to System Requirements.</h4>
         <span className="project-outcome">
-          Project Outcome: Business Requirement Documentation (BRD)
+          Project Outcome: Business Requirement Documentation (BRD) &amp; UI/UX
         </span>
       </div>
       {internshipProjects.map((project, index) => (
@@ -48,7 +47,7 @@ export default function InternshipProjects() {
               <span>Business Requirements</span>
               <span>
                 {project.id === "land-apps"
-                  ? "Land Apps · Certification"
+                  ? "Land Apps · Certification & Permits"
                   : "Warehouse Apps"}
               </span>
             </div>
@@ -84,22 +83,22 @@ export default function InternshipProjects() {
               </div>
               <div>
                 <h3>My contribution</h3>
-                <p>
-                  Prepared by Raudatul Jannah as part of the System Analyst
-                  internship at PT Grahabuana Cikarang (Jababeka Group).
-                </p>
+                <ol className="list-decimal pl-5">
+                  {contributions.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ol>
               </div>
             </div>
-            <h3>Documented scope</h3>
-            <ul>
-              {selected.scope.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="tags">
-              <span>Business Requirement Document</span>
-              <span>System Analysis</span>
-            </div>
+            {selected.scope.map((section) => (
+              <section className="mb-6" key={section.title}>
+                <h3>{section.title}</h3>
+                <ul className="list-disc">
+                  {section.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                {section.description && <p>{section.description}</p>}
+              </section>
+            ))}
           </div>
         </Modal>
       )}
