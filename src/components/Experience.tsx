@@ -10,9 +10,7 @@ export default function Experience() {
           number="03"
           label="Professional journey"
           title="Learning in the real world."
-        >
-          Experience at the intersection of business, product, and technology.
-        </SectionHeading>
+        />
         <div className="timeline">
           {journey.map((entry, index) =>
             entry.id === "jababeka" ? (

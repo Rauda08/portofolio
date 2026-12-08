@@ -10,7 +10,7 @@ export default function Certifications() {
     <section id="certifications" className="section">
       <div className="container">
         <SectionHeading
-          number="06"
+          number="05"
           label="Certificates"
           title="Certifications & participation."
         >

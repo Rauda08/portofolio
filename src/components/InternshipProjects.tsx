@@ -18,9 +18,6 @@ export default function InternshipProjects({ contributions }: { contributions: s
     <div className="internship-projects">
       <div className="internship-projects-heading">
         <p className="eyebrow">SYSTEM ANALYSIS PROJECTS</p>
-        <span className="project-outcome">
-          Project Outcome: Business Requirement Documentation (BRD) &amp; UI/UX
-        </span>
       </div>
       {internshipProjects.map((project, index) => (
         <article className="internship-project" key={project.id}>
@@ -37,7 +34,6 @@ export default function InternshipProjects({ contributions }: { contributions: s
             <span className="sr-only">Preview dokumen</span>
           </button>
           <div className="internship-project-copy">
-            <span className="brd-badge">BRD</span>
             <h4>
               {project.title}
               {project.id === "land-apps" && <span> (Land Apps)</span>}
@@ -52,7 +48,7 @@ export default function InternshipProjects({ contributions }: { contributions: s
               </span>
             </div>
             <button
-              className="button secondary"
+              className="button analyst-cta"
               onClick={() => setSelected(project)}
             >
               Explore project scope <span aria-hidden="true">→</span>

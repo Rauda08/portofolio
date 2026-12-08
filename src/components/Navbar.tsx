@@ -2,7 +2,6 @@
 import cv from "../imports/Raudatul_Jannah_CV.pdf"
 const links = [
   ["About", "about"],
-  ["Expertise", "skills"],
   ["Journey", "experience"],
   ["Work", "projects"],
   ["Gallery", "gallery"],

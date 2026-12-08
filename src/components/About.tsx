@@ -1,16 +1,17 @@
 ﻿import ProfilePhotos from "./ProfilePhotos"
-import SectionHeading from "./SectionHeading"
 import { useScrollReveal } from "../hooks/useScrollReveal"
 export default function About() {
   const ref = useScrollReveal()
   return (
     <section id="about" className="section">
       <div className="container">
-        <SectionHeading
-          number="01"
-          label="A little context"
-          title="A systems mind. A builder’s mindset."
-        />
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">
+              <span className="section-number">01 /</span>About Me
+            </p>
+          </div>
+        </div>
         <div ref={ref} className="about-grid reveal">
           <figure className="portrait">
             <ProfilePhotos />

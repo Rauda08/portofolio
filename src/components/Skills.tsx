@@ -67,10 +67,6 @@ export default function Skills() {
             <p className="eyebrow">CAPABILITIES &amp; TOOLKIT</p>
             <h2 id="skills-title">The skills behind the work.</h2>
           </div>
-          <p>
-            From business analysis and system documentation to interface design
-            and web development.
-          </p>
         </div>
         <div className="skills-block">
           <div className="skills-block-heading">

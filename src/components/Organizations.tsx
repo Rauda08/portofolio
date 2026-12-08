@@ -64,12 +64,7 @@ export default function Organizations() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">ORGANIZATION &amp; CAMPUS INVOLVEMENT</p>
-            <h2>Growing through community.</h2>
           </div>
-          <p>
-            Working with others, supporting shared goals, and contributing
-            beyond the classroom.
-          </p>
         </div>
         {organizations.map((entry, index) => (
           <OrganizationRow key={entry.id} entry={entry} index={index} />
