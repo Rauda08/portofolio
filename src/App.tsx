@@ -21,8 +21,8 @@ export default function App() {
         <About />
         <Skills />
         <Experience />
-        <Organizations />
         <Projects />
+        <Organizations />
         <Certifications />
         <Gallery />
         <Contact />
